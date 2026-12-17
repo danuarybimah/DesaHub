@@ -147,11 +147,9 @@ return [
 
         'client' => env('REDIS_CLIENT', 'phpredis'),
 
-        'options' => [
-            'cluster' => env('REDIS_CLUSTER', 'redis'),
-            'prefix' => env('REDIS_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-database-'),
-            'persistent' => env('REDIS_PERSISTENT', false),
-        ],
+        'options' => extension_loaded('pdo_mysql') ? [
+            PDO::MYSQL_ATTR_SSL_CA => base_path('database/isrgrootx1.pem'),
+        ] : [],
 
         'default' => [
             'url' => env('REDIS_URL'),
